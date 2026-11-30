@@ -17,9 +17,11 @@ The draft uses real aggregate data, not mock data. CPES and NSDUH remain separat
 3. Switch life domains; hover a ranked bar to preview its distribution and click to keep it selected.
 4. In the care explorer, choose impairment, then insurance. The next split appears progressively. Choose a care outcome to isolate that path; Start over resets the view.
 
-![Two-direction comparison](screenshots/overlap.png)
+![Figure 1: Two-direction comparison](screenshots/overlap.png)
 
-![Guided care explorer](screenshots/care.png)
+![Figure 2: Social-life ranking linked to the selected disorder's score distribution](screenshots/daily.jpg)
+
+![Figure 3: Guided care explorer](screenshots/care.png)
 
 ## Questions
 
