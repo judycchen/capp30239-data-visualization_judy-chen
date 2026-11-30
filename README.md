@@ -4,7 +4,14 @@ Judy Chen
 
 Course labs and visualization projects.
 
-## Current submission: D3 Lab
+## Interactive visualization project
+
+- [Open the peer-review website](https://judycchen.github.io/capp30239-data-visualization_judy-chen/peer-draft/)
+- [Open the revised website](https://judycchen.github.io/capp30239-data-visualization_judy-chen/final-revision/)
+- [Project overview](interactive-viz-project/README.md)
+- [Peer-evaluation form (Milestone 3)](https://tally.so/r/0V8b5B)
+
+## D3 Lab
 
 - [Part 0: SVG Practice](d3-lab/part0.html)
 - [Part 1: D3 Practice](d3-lab/part1.html)
@@ -47,10 +54,19 @@ Main files for the course work listed above. This section stays in the README an
 │   └── imgs/
 └── interactive-viz-project/
     ├── README.md
+    ├── index.html
+    ├── style.css
+    ├── prepare_data.py
+    ├── pyproject.toml
+    ├── js/
     ├── data/
-    │   └── README.md
+    │   ├── README.md
+    │   ├── aggregates.json
+    │   └── disorders.json
     └── milestones/
         ├── interactive-proposal.md
+        ├── interactive-draft.md
+        ├── screenshots/
         ├── mockup-01-disorder-overlap.png
         ├── mockup-02-life-domains.png
         └── mockup-03-care-gap.png

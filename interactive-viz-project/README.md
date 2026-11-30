@@ -1,22 +1,21 @@
-# Beyond a diagnosis
+# Mental Disorders: Overlap, Daily Life, and Care
 
 Judy Chen
+
+
+## View
+
+**[Open the peer-review website](https://judycchen.github.io/capp30239-data-visualization_judy-chen/peer-draft/)**
+
+Quiz and all three interactive figures. No installation is needed.
+
+[Open the separate revised version](https://judycchen.github.io/capp30239-data-visualization_judy-chen/final-revision/)
 
 ## Description
 
 An Option B interactive draft about mental-disorder overlap, daily-life interference, and reported care. A short quiz introduces the terms before three interactive figures.
 
-![Care explorer](milestones/screenshots/care.png)
-
-## View
-
-From this folder, run:
-
-```sh
-python -m http.server 8000
-```
-
-Then open http://localhost:8000/index.html. A local server is needed to load the JSON data, as in the class D3 lab.
+![Care explorer](milestones/screenshots/care.jpg)
 
 ## Files
 
@@ -26,7 +25,6 @@ Then open http://localhost:8000/index.html. A local server is needed to load the
 - `data/`: aggregate JSON and source-download instructions.
 - `prepare_data.py`: prepares the aggregate data.
 - `milestones/`: proposal, draft writeup, and screenshots.
-- `AI.md`: assistance disclosure.
 
 ## Data Sources
 
@@ -46,6 +44,19 @@ python prepare_data.py --cpes /path/to/20240-0001-Data.dta --nsduh /path/to/nsdu
 
 ## Milestones
 
+- [Peer-evaluation form (Milestone 3)](https://tally.so/r/0V8b5B)
 - [Proposal](milestones/interactive-proposal.md)
 - [Draft walkthrough](milestones/interactive-draft.md)
-- [AI assistance disclosure](AI.md)
+
+<details>
+<summary>Run locally (optional)</summary>
+
+From this folder, run:
+
+```sh
+python -m http.server 8000
+```
+
+Then open http://localhost:8000/index.html. A local server is needed to load the JSON data, as in the class D3 lab.
+
+</details>
