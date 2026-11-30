@@ -10,3 +10,5 @@ OpenAI Codex assisted with this draft. The generated implementation should not b
 - `README.md`, `data/README.md`, and `milestones/interactive-draft.md`: Codex drafted or revised documentation. Screenshots were captured from the working browser view.
 
 The existing proposal/mockups were retained; their earlier AI assistance was already acknowledged. The static analysis has its own assistance record. D3 7.9.0 is third-party library code copied from the repository’s lab and distributed with `js/D3-LICENSE.txt`.
+
+For the separate revision, Codex added brief narrative and methods copy, mobile scrolling guidance, reduced-motion handling, and quiz focus management. Codex also preserved the peer-review snapshot under `interactive-peer-draft` and published the two versions through GitHub Pages. Peer-review responses have not been supplied or invented.

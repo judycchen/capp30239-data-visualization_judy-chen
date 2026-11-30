@@ -18,7 +18,7 @@ function percent(value) {
   return (value * 100).toFixed(1) + '%';
 }
 function colorForDisorder(name) { return disorderColors[surveyData.disorders.indexOf(name)]; }
-function duration() { return 600; }
+function duration() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 600; }
 function setOptions(id, values) {
   d3.select('#' + id).selectAll('option').data(values).join('option').attr('value', d => d).text(d => d);
 }
@@ -65,7 +65,7 @@ function updatePair() {
   overlapSvg.selectAll('.pair-share').data(pairs).join('rect')
     .attr('class', 'pair-share').attr('x', 610).attr('y', (d, i) => 94 + i * 100)
     .attr('height', 24).attr('fill', d => colorForDisorder(d.other))
-    .transition().duration(300).attr('width', d => d.result.estimate === null ? 0 : 310 * d.result.estimate);
+    .transition().duration(duration() / 2).attr('width', d => d.result.estimate === null ? 0 : 310 * d.result.estimate);
   overlapSvg.selectAll('.pair-result').data(pairs).join('text')
     .attr('class', 'pair-result').attr('x', 610).attr('y', (d, i) => 140 + i * 100)
     .text(d => percent(d.result.estimate) + ' also had ' + d.other);

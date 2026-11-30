@@ -4,11 +4,16 @@ Judy Chen
 
 ## Description
 
-An Option B interactive draft about mental-disorder overlap, daily-life interference, and reported care. A short quiz introduces the terms before three interactive figures.
+An Option B interactive project about mental-disorder overlap, daily-life interference, and reported care. A short quiz introduces the terms before three interactive figures. The goal is to let readers compare populations and follow subgroups through the figures themselves.
 
 ![Care explorer](milestones/screenshots/care.png)
 
 ## View
+
+- [Peer-review draft](https://judycchen.github.io/capp30239-data-visualization_judy-chen/peer-draft/) — fixed snapshot of the version shared for critique; source tag `interactive-peer-draft`.
+- [Revised version](https://judycchen.github.io/capp30239-data-visualization_judy-chen/final-revision/) — source branch `interactive-final`.
+
+The revision adds brief narrative guidance, denominator and uncertainty notes, legible horizontal scrolling on small screens, reduced-motion support, and quiz keyboard focus. The draft's design and chart interactions are preserved. Actual peer feedback still needs to be incorporated before final submission.
 
 From this folder, run:
 
@@ -35,6 +40,10 @@ Then open http://localhost:8000/index.html. A local server is needed to load the
 - [NIMH](https://www.nimh.nih.gov/health/topics) and [NHS](https://www.nhs.uk/mental-health/conditions/agoraphobia/) for quiz terminology; individual sources are in `data/disorders.json`.
 
 Percentages are survey weighted; counts are unweighted. Unknown care answers are excluded. CPES and NSDUH are separate analyses, not a time trend. Care percentages are within the preceding selected group; connecting-line widths refer to the full eligible NSDUH population. Raw respondent files remain local.
+
+## Course submission
+
+The [Nov. 17 Ed announcement](https://edstem.org/us/courses/106999/discussion/8529142) gives separate submission forms for Milestones 2 and 3; Milestone 2 asks for the repository link. The course-linked [static hosting lesson](https://view-source.org/static-host/) lists GitHub Pages as an option. Only website assets are published on the `gh-pages` branch.
 
 ## Prepare the data
 
