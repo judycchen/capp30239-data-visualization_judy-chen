@@ -18,7 +18,7 @@ function percent(value) {
   return (value * 100).toFixed(1) + '%';
 }
 function colorForDisorder(name) { return disorderColors[surveyData.disorders.indexOf(name)]; }
-function duration() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 600; }
+function duration() { return 600; }
 function setOptions(id, values) {
   d3.select('#' + id).selectAll('option').data(values).join('option').attr('value', d => d).text(d => d);
 }

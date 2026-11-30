@@ -1,4 +1,4 @@
-# Beyond a diagnosis
+# Mental Disorders: Overlap, Daily Life, and Care
 
 Judy Chen
 

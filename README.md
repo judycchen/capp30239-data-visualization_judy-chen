@@ -56,19 +56,21 @@ Main files for the course work listed above. This section stays in the README an
 └── interactive-viz-project/
     ├── README.md
     ├── AI.md
-    ├── index.html
-    ├── style.css
-    ├── prepare_data.py
     ├── pyproject.toml
-    ├── js/
-    │   ├── app.js
-    │   ├── quiz.js
-    │   ├── d3.v7.js
-    │   └── D3-LICENSE.txt
-    ├── data/
-    │   ├── README.md
-    │   ├── aggregates.json
-    │   └── disorders.json
+    ├── cleaning/
+    │   └── prepare_data.py
+    ├── www/
+    │   ├── index.html
+    │   ├── style.css
+    │   ├── js/
+    │   │   ├── app.js
+    │   │   ├── quiz.js
+    │   │   ├── d3.v7.js
+    │   │   └── D3-LICENSE.txt
+    │   └── data/
+    │       ├── README.md
+    │       ├── aggregates.json
+    │       └── disorders.json
     └── milestones/
         ├── interactive-proposal.md
         ├── interactive-draft.md

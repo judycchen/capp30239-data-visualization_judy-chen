@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import t
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 LABELS = ['Depression', 'Generalized anxiety', 'Panic disorder', 'Social phobia', 'Agoraphobia', 'PTSD']
 DOMAINS = ['Home management', 'Close relationships', 'Social life']
 MIN_N = 30  # Display safeguard, not a claim of statistical reliability.
@@ -244,11 +244,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cpes', type=Path, default=ROOT.parent / 'static-viz-project/data/20240-0001-Data.dta')
     parser.add_argument('--nsduh', type=Path, default=ROOT.parent / 'static-viz-project/data/nsduh2024.zip')
-    parser.add_argument('--output', type=Path, default=ROOT / 'data/aggregates.json')
+    parser.add_argument('--output', type=Path, default=ROOT / 'www/data/aggregates.json')
     args = parser.parse_args()
     for path in [args.cpes, args.nsduh]:
         if not path.is_file():
-            parser.error(f'Missing source file: {path}. See data/README.md. No demonstration values are substituted.')
+            parser.error(f'Missing source file: {path}. See www/data/README.md. No demonstration values are substituted.')
     defs = definitions()
     columns = {'NCNLWTLG', 'SESTRAT', 'SECLUSTR'}
     for spec in defs['DISORDERS'].values():
