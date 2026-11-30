@@ -16,3 +16,5 @@ For the separate revision, Codex added brief narrative and methods copy, mobile 
 Codex reviewed the linked lecture decks and published rubric, changed the title to “Mental Disorders: Overlap, Daily Life, and Care,” separated `cleaning/` from `www/` to follow the lecture structure, clarified interval interpretation and the agoraphobia label, and updated the README screenshot. This review does not establish permission to submit AI-generated code or replace actual peer critique.
 
 The course-alignment review removed the added `window.matchMedia` motion-detection call from `duration()`; transitions use a simple fixed duration, as in the D3 lesson.
+
+At the user’s request, Codex removed the brown proportion strips from the insurance cards in `updateFlow()` while retaining the group percentages and connections.

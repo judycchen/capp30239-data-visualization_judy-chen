@@ -292,9 +292,9 @@ function updateFlow() {
     .attr('x', 16).attr('y', d => d.stage === 2 ? 49 : 66).style('font-size', d => d.stage === 2 ? '25px' : '28px').style('font-weight', 'bold').text(d => percent(d.proportion));
   groups.selectAll('.card-n').data(d => [d]).join('text').attr('class', 'card-n hint')
     .attr('x', 214).attr('y', d => d.stage === 2 ? 49 : 65).attr('text-anchor', 'end').text(d => 'n = ' + d.n);
-  groups.selectAll('.card-track').data(d => [d]).join('rect').attr('class', 'card-track')
+  groups.selectAll('.card-track').data(d => d.stage === 1 ? [] : [d]).join('rect').attr('class', 'card-track')
     .attr('x', 16).attr('y', d => d.stage === 2 ? 58 : 85).attr('width', 198).attr('height', d => d.stage === 2 ? 4 : 6).attr('fill', '#eee');
-  groups.selectAll('.card-share').data(d => [d]).join('rect').attr('class', 'card-share')
+  groups.selectAll('.card-share').data(d => d.stage === 1 ? [] : [d]).join('rect').attr('class', 'card-share')
     .attr('x', 16).attr('y', d => d.stage === 2 ? 58 : 85).attr('height', d => d.stage === 2 ? 4 : 6).attr('fill', d => d.color)
     .attr('width', d => d.proportion === null ? 0 : 198 * d.proportion);
   const context = [
