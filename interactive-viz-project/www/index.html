@@ -14,7 +14,8 @@
 <header>
 <h1>Mental Disorders: Overlap, Daily Life, and Care</h1>
 <p class="byline">Judy Chen · Revised version</p>
-<p class="introduction">Explore two U.S. surveys to see which disorders occur together, where daily life is most affected, and how reported depression care differs across groups.</p>
+<p class="introduction">A disorder’s name tells only part of a person’s story. Start with six fictional situations, then explore three questions: which disorders occur together, where people report disruption to daily life, and how reported depression care differs across groups.</p>
+<p class="note introduction">The first two figures use CPES 2001–2003; the care figure uses NSDUH 2024. These are separate U.S. adult surveys covering different people and years.</p>
 <nav aria-label="Sections"><a href="#learn">Quiz</a><a href="#overlap">01 · Overlap</a><a href="#daily">02 · Daily life</a><a href="#care">03 · Care</a></nav>
 </header>
 <main>
@@ -33,31 +34,37 @@
 <div id="status" role="status"></div>
 <section id="overlap">
 <h2>Which disorders occur together?</h2>
-<p class="takeaway">The same pair can look different when you change the starting group. Compare the two directions on the right.</p>
+<p class="takeaway">The quiz introduces disorders one at a time, but survey respondents can meet criteria for several. In the initial comparison, 14.6% of adults with depression also had PTSD, while 29.3% of adults with PTSD also had depression. Reversing the starting group changes the denominator—the people each percentage describes.</p>
 <div class="controls"><label>Among adults with<select id="base" disabled></select></label></div>
 <p class="mobile-hint">Swipe across the chart to see the comparison →</p>
 <div id="overlap-chart" class="chart" tabindex="0" role="region" aria-label="Disorder overlap chart; scroll horizontally on a small screen"></div>
-<p class="note">CPES 2001–2003 · Past-year disorders · Groups overlap and do not add to 100%. Agoraphobia here excludes panic disorder.</p>
+<p class="note">CPES 2001–2003 · Past-year disorders · Groups overlap and do not add to 100%. Agoraphobia here excludes panic disorder. Black marks show 95% confidence intervals, indicating sampling uncertainty.</p>
 </section>
 <section id="daily">
 <h2>Where is daily life most affected?</h2>
-<p class="takeaway">For social phobia, social life is the most affected of these three domains. Switch domains to compare its position with other disorders.</p>
+<p class="takeaway">Overlap is one part of the picture; disruption to everyday life is another. Among adults with social phobia, average interference was highest in social life among these three domains. Switch domains to compare the patterns, then select a disorder to see how scores are spread out: an average can hide very different experiences.</p>
 <div id="domain-buttons" class="domain-buttons" role="group" aria-label="Life domain"></div>
 <p class="mobile-hint">Tap a disorder, then swipe across to see its distribution →</p>
 <div id="rank-chart" class="chart" tabindex="0" role="region" aria-label="Daily-life ranking and score distribution; scroll horizontally on a small screen"></div>
-<p class="note">CPES 2001–2003 · Adults with each past-year disorder and valid scores in all three domains. People can appear in more than one disorder group.</p>
+<p class="note">CPES 2001–2003 · Adults with each past-year disorder and valid scores in all three domains. People can appear in more than one disorder group. Scores range from 0 (no interference) to 10 (very severe); black marks show 95% confidence intervals.</p>
 </section>
 <section id="care">
 <h2>Follow a group into care</h2>
-<p class="takeaway">Among adults with a past-year major depressive episode, how does reported care differ by impairment and insurance?</p>
+<p class="takeaway">The final figure turns to reported care, using a separate survey: NSDUH 2024. It focuses on adults with a past-year major depressive episode. Follow an impairment group into its insurance and care categories, then compare insured and uninsured groups: how often is neither professional contact nor medication reported?</p>
 <div class="care-intro"><p>Start with impairment. Hover to peek at the next step; click to keep a group.</p><button id="reset-care" type="button">Start over</button></div>
 <p class="mobile-hint">Tap a group, then swipe right to follow it →</p>
 <div id="care-chart" class="chart" tabindex="0" role="region" aria-label="Impairment, insurance and reported care; scroll horizontally on a small screen"></div>
-<p class="note">NSDUH 2024 · Card percentages are within the preceding group. Line width shows a group’s share of all eligible adults in this chart.</p>
+<p class="note">NSDUH 2024 · Card percentages are within the preceding group. Line width shows a group’s share of all eligible adults in this chart. Percentages are survey weighted; n counts the respondents.</p>
 </section>
-<p class="ending">Disorders can occur together, and their effects reach different parts of daily life. In the care explorer, compare insured and uninsured groups: how often is neither type of care reported?</p>
+<p class="ending">In the severe-impairment group, 61.1% of uninsured adults reported neither professional contact nor medication for depression, compared with 25.9% of insured adults. This contrast shows a gap in reported care within that group. The survey comparison alone cannot establish why the gap exists.</p>
 <details class="methods"><summary>About the data</summary><p>Estimates are survey weighted; n is the unweighted number of respondents. In Figures 1 and 2, thin black marks show 95% confidence intervals: ranges expressing sampling uncertainty around each estimate. Small differences in ranks do not necessarily indicate meaningful differences. Care percentages in Figure 3 do not show confidence intervals.</p><p>Groups with fewer than 30 eligible respondents are suppressed. For care categories, this threshold applies to the preceding group, not the count in each outcome.</p><p>CPES and NSDUH describe different populations and years, not a time trend. Care includes reported professional contact and/or prescription medication for depression; unknown care answers are excluded. These comparisons describe associations, not causes.</p><p>Use Tab to reach controls and chart choices, and Enter or Space to select. The expandable Data tables provide the chart values.</p></details>
-<footer><h2>Sources</h2><a href="https://doi.org/10.3886/ICPSR20240.v9">CPES 2001–2003</a><a href="https://www.samhsa.gov/data/data-we-collect/nsduh-national-survey-drug-use-and-health/datafiles/2024">NSDUH 2024</a><a href="https://www.nimh.nih.gov/health/topics">NIMH</a><a href="https://www.nhs.uk/mental-health/conditions/agoraphobia/">NHS</a></footer>
+<footer>
+<h2>Sources</h2>
+<a href="https://doi.org/10.3886/ICPSR20240.v9">CPES 2001–2003</a>
+<a href="https://www.samhsa.gov/data/data-we-collect/nsduh-national-survey-drug-use-and-health/datafiles/2024">NSDUH 2024</a>
+<a href="https://www.nimh.nih.gov/health/topics">NIMH</a>
+<a href="https://www.nhs.uk/mental-health/conditions/agoraphobia/">NHS</a>
+</footer>
 </main>
 </body>
 </html>

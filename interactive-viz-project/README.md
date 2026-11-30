@@ -9,7 +9,7 @@ Judy Chen
 
 [Peer-review website](https://judycchen.github.io/capp30239-data-visualization_judy-chen/peer-draft/) · [Peer-review source](https://github.com/judycchen/capp30239-data-visualization_judy-chen/tree/main/interactive-viz-project)
 
-The revision adds brief narrative guidance, denominator and uncertainty notes, legible horizontal scrolling on small screens, and quiz keyboard focus. The draft's design and chart interactions are preserved. Actual peer feedback still needs to be incorporated before final submission. The currently posted final rubric is marked provisional; this version has been checked against those published requirements, not an assumed finalized rubric.
+The revision connects the quiz, disorder overlap, daily-life interference, and reported care through short explanations and a concrete concluding comparison. It adds early context about the two surveys, denominator and uncertainty notes beside the figures, legible horizontal scrolling on small screens, and quiz keyboard focus. The draft's design and chart interactions are preserved. Actual peer feedback still needs to be incorporated before final submission. The currently posted final rubric is marked provisional; this version has been checked against those published requirements, not an assumed finalized rubric.
 
 ## Description
 

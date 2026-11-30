@@ -55,7 +55,7 @@ footer h2 { font-size: 13px; margin: 0; }
 .step-card { cursor: pointer; }
 .step-card:focus-visible { outline: 3px solid #536D9A; outline-offset: 4px; }
 .byline, .note, .mobile-hint { font: 13px/1.6 "Helvetica Neue", Arial, sans-serif; color: var(--muted); }
-.introduction { max-width: 760px; }
+.introduction, .ending { max-width: 800px; }
 .takeaway { max-width: 800px; margin: -8px 0 20px; }
 .mobile-hint { display: none; }
 .methods { margin-bottom: 28px; }
