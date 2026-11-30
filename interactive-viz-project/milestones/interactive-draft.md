@@ -8,7 +8,7 @@ Use a short quiz and three visually led interactive figures to explore disorder 
 
 ## Data Challenges
 
-The project retains the real CPES and NSDUH analyses as separate populations. A separate raw-data verifier passed 1,048 comparisons with no mismatches. Social life is social phobia’s highest interference domain, but social phobia is not the group with the highest social-life average across disorders. See `../validation/audit.txt`.
+The draft uses real aggregate data, not mock data. CPES and NSDUH remain separate populations. Survey weights and known-answer denominators are retained. In the care explorer, percentages are within the preceding group; line widths refer to the full eligible population. Unknown answers are excluded rather than treated as no care.
 
 ## Walk Through
 
@@ -23,5 +23,5 @@ The project retains the real CPES and NSDUH analyses as separate populations. A 
 
 ## Questions
 
-1. What actual peer-critique feedback should be incorporated? No critique record has been supplied.
+1. Is the meaning of the percentages and line widths in the care explorer clear?
 2. Does the finalized course rubric differ from the published provisional guidance?
