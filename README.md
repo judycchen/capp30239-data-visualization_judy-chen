@@ -55,7 +55,6 @@ Main files for the course work listed above. This section stays in the README an
 │   └── imgs/
 └── interactive-viz-project/
     ├── README.md
-    ├── AI.md
     ├── pyproject.toml
     ├── cleaning/
     │   └── prepare_data.py

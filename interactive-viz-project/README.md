@@ -2,26 +2,20 @@
 
 Judy Chen
 
+
+## View
+
+**[Open the revised website](https://judycchen.github.io/capp30239-data-visualization_judy-chen/final-revision/)**
+
+[Peer-review website](https://judycchen.github.io/capp30239-data-visualization_judy-chen/peer-draft/) · [Preserved draft source](https://github.com/judycchen/capp30239-data-visualization_judy-chen/tree/interactive-peer-draft/interactive-viz-project)
+
+The revision adds brief narrative guidance, denominator and uncertainty notes, legible horizontal scrolling on small screens, and quiz keyboard focus. The draft's design and chart interactions are preserved. Actual peer feedback still needs to be incorporated before final submission. The currently posted final rubric is marked provisional; this version has been checked against those published requirements, not an assumed finalized rubric.
+
 ## Description
 
 An Option B interactive project about mental-disorder overlap, daily-life interference, and reported care. A short quiz introduces the terms before three interactive figures. The goal is to let readers compare populations and follow subgroups through the figures themselves.
 
 ![Revised webpage](milestones/screenshots/final.png)
-
-## View
-
-- [Peer-review draft](https://judycchen.github.io/capp30239-data-visualization_judy-chen/peer-draft/) — fixed snapshot of the version shared for critique; source tag `interactive-peer-draft`.
-- [Revised version](https://judycchen.github.io/capp30239-data-visualization_judy-chen/final-revision/) — source branch `interactive-final`.
-
-The revision adds brief narrative guidance, denominator and uncertainty notes, legible horizontal scrolling on small screens, and quiz keyboard focus. The draft's design and chart interactions are preserved. Actual peer feedback still needs to be incorporated before final submission. The currently posted final rubric is marked provisional; this version has been checked against those published requirements, not an assumed finalized rubric.
-
-From this folder, run:
-
-```sh
-python -m http.server 8000 --directory www
-```
-
-Then open http://localhost:8000/index.html. A local server is needed to load the JSON data, as in the class D3 lab.
 
 ## Files
 
@@ -31,7 +25,6 @@ Then open http://localhost:8000/index.html. A local server is needed to load the
 - `www/data/`: aggregate JSON and source-download instructions.
 - `cleaning/prepare_data.py`: prepares the aggregate data.
 - `milestones/`: proposal, draft writeup, and screenshots.
-- `AI.md`: assistance disclosure.
 
 ## Data Sources
 
@@ -66,6 +59,19 @@ python cleaning/prepare_data.py --cpes /path/to/20240-0001-Data.dta --nsduh /pat
 
 ## Milestones
 
+- [Peer-evaluation form (Milestone 3)](https://tally.so/r/0V8b5B)
 - [Proposal](milestones/interactive-proposal.md)
 - [Draft walkthrough](milestones/interactive-draft.md)
-- [AI assistance disclosure](AI.md)
+
+<details>
+<summary>Run locally (optional)</summary>
+
+From this folder, run:
+
+```sh
+python -m http.server 8000 --directory www
+```
+
+Then open http://localhost:8000/index.html. A local server is needed to load the JSON data, as in the class D3 lab.
+
+</details>
