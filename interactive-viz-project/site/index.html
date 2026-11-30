@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beyond a diagnosis · Judy Chen</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="js/d3.v7.js"></script>
+<script defer src="js/quiz.js"></script>
+<script defer src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#overlap">Skip to charts</a>
+<header>
+<h1>Beyond a diagnosis</h1>
+<nav aria-label="Sections"><a href="#learn">Quiz</a><a href="#overlap">01 · Overlap</a><a href="#daily">02 · Daily life</a><a href="#care">03 · Care</a></nav>
+</header>
+<main>
+<section id="learn" aria-labelledby="learn-heading">
+<h2 id="learn-heading">What might be going on?</h2>
+<p class="quiz-intro">Meet six fictional people. Read each situation and choose the disorder it most closely describes. You’ll see the answer after each question and your score at the end.</p>
+<div class="quiz-card">
+<p id="quiz-progress" class="quiz-progress"></p>
+<p id="quiz-description" class="quiz-description">Loading…</p>
+<div id="quiz-choices" role="group" aria-label="Answer choices"></div>
+<p id="quiz-feedback" role="status"></p>
+<div class="quiz-actions"><button id="quiz-next" type="button" disabled>Next →</button><button id="quiz-restart" type="button" style="display:none">Play again</button><a href="#overlap">Explore the data →</a></div>
+</div>
+</section>
+<div id="status" role="status"></div>
+<section id="overlap">
+<h2>Which disorders occur together?</h2>
+<div class="controls"><label>Among adults with<select id="base" disabled></select></label></div>
+<div id="overlap-chart" class="chart"></div>
+</section>
+<section id="daily">
+<h2>Where is daily life most affected?</h2>
+<div id="domain-buttons" class="domain-buttons" role="group" aria-label="Life domain"></div>
+<div id="rank-chart" class="chart"></div>
+</section>
+<section id="care">
+<h2>Follow a group into care</h2>
+<div class="care-intro"><p>Start with impairment. Hover to peek at the next step; click to keep a group.</p><button id="reset-care" type="button">Start over</button></div>
+<div id="care-chart" class="chart"></div>
+</section>
+<footer><h2>Sources</h2><a href="https://doi.org/10.3886/ICPSR20240.v9">CPES 2001–2003</a><a href="https://www.samhsa.gov/data/data-we-collect/nsduh-national-survey-drug-use-and-health/datafiles/2024">NSDUH 2024</a><a href="https://www.nimh.nih.gov/health/topics">NIMH</a><a href="https://www.nhs.uk/mental-health/conditions/agoraphobia/">NHS</a></footer>
+</main>
+</body>
+</html>

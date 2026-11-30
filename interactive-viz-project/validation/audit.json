@@ -1,0 +1,180 @@
+{
+  "checks": 1048,
+  "mismatches": [],
+  "cpes_source_rows": 20013,
+  "cpes_analysis_rows": 10341,
+  "nsduh_source_rows": 58633,
+  "nsduh_flow_rows": 5008,
+  "domain_means": [
+    {
+      "disorder": "Depression",
+      "domain": "Home management",
+      "n": 864,
+      "mean": 5.309593546171644,
+      "domain_only_n": 874,
+      "domain_only_mean": 5.295170427812388
+    },
+    {
+      "disorder": "Depression",
+      "domain": "Close relationships",
+      "n": 864,
+      "mean": 5.001190642756359,
+      "domain_only_n": 873,
+      "domain_only_mean": 4.993084670067016
+    },
+    {
+      "disorder": "Depression",
+      "domain": "Social life",
+      "n": 864,
+      "mean": 5.7340489992188495,
+      "domain_only_n": 871,
+      "domain_only_mean": 5.712354376457771
+    },
+    {
+      "disorder": "Generalized anxiety",
+      "domain": "Home management",
+      "n": 434,
+      "mean": 4.256303700689753,
+      "domain_only_n": 439,
+      "domain_only_mean": 4.255787446500909
+    },
+    {
+      "disorder": "Generalized anxiety",
+      "domain": "Close relationships",
+      "n": 434,
+      "mean": 5.003027841530717,
+      "domain_only_n": 439,
+      "domain_only_mean": 5.0053626769236645
+    },
+    {
+      "disorder": "Generalized anxiety",
+      "domain": "Social life",
+      "n": 434,
+      "mean": 5.548238991632009,
+      "domain_only_n": 437,
+      "domain_only_mean": 5.577840096118355
+    },
+    {
+      "disorder": "Panic disorder",
+      "domain": "Home management",
+      "n": 330,
+      "mean": 4.047035796660624,
+      "domain_only_n": 332,
+      "domain_only_mean": 4.052190585912238
+    },
+    {
+      "disorder": "Panic disorder",
+      "domain": "Close relationships",
+      "n": 330,
+      "mean": 3.984135005178781,
+      "domain_only_n": 332,
+      "domain_only_mean": 4.026779574439581
+    },
+    {
+      "disorder": "Panic disorder",
+      "domain": "Social life",
+      "n": 330,
+      "mean": 4.3985083810666605,
+      "domain_only_n": 331,
+      "domain_only_mean": 4.412382622165592
+    },
+    {
+      "disorder": "Social phobia",
+      "domain": "Home management",
+      "n": 662,
+      "mean": 2.4515693801935012,
+      "domain_only_n": 668,
+      "domain_only_mean": 2.4493520098321104
+    },
+    {
+      "disorder": "Social phobia",
+      "domain": "Close relationships",
+      "n": 662,
+      "mean": 4.359746898772005,
+      "domain_only_n": 668,
+      "domain_only_mean": 4.35217584585859
+    },
+    {
+      "disorder": "Social phobia",
+      "domain": "Social life",
+      "n": 662,
+      "mean": 5.090951053740148,
+      "domain_only_n": 663,
+      "domain_only_mean": 5.09069331303123
+    },
+    {
+      "disorder": "Agoraphobia",
+      "domain": "Home management",
+      "n": 171,
+      "mean": 4.58157115114802,
+      "domain_only_n": 172,
+      "domain_only_mean": 4.562916606411411
+    },
+    {
+      "disorder": "Agoraphobia",
+      "domain": "Close relationships",
+      "n": 171,
+      "mean": 5.2817037703006475,
+      "domain_only_n": 171,
+      "domain_only_mean": 5.2817037703006475
+    },
+    {
+      "disorder": "Agoraphobia",
+      "domain": "Social life",
+      "n": 171,
+      "mean": 5.9409242503897035,
+      "domain_only_n": 171,
+      "domain_only_mean": 5.9409242503897035
+    },
+    {
+      "disorder": "PTSD",
+      "domain": "Home management",
+      "n": 250,
+      "mean": 4.5862006365649615,
+      "domain_only_n": 253,
+      "domain_only_mean": 4.592916471600558
+    },
+    {
+      "disorder": "PTSD",
+      "domain": "Close relationships",
+      "n": 250,
+      "mean": 5.2756870737308565,
+      "domain_only_n": 253,
+      "domain_only_mean": 5.313782473915833
+    },
+    {
+      "disorder": "PTSD",
+      "domain": "Social life",
+      "n": 250,
+      "mean": 5.23411585896243,
+      "domain_only_n": 252,
+      "domain_only_mean": 5.242075996763005
+    }
+  ],
+  "variable_labels": {
+    "V07655": "DSM-IV Major Depressive Disorder w/ hierarchy (12Mo)",
+    "V00989": "Severe month in past year interfered w/ home mgmt",
+    "V00991": "Severe mth in past yr interfered w/ form/maint close relations",
+    "V00992": "Severe month in past interfered with social life",
+    "V07613": "DSM-IV Generalized Anxiety Disorder (12Mo)",
+    "V01867": "Extent which severe worry interfered w/ home mgmt",
+    "V01869": "Extent which severe worry interf w/ form/maint relations",
+    "V01870": "Extent which severe worry interfered w/ social life",
+    "V07716": "DSM-IV Panic Disorder (12 month)",
+    "V01350": "Worst month in past year-attack interfered with home mgmt",
+    "V01352": "Worst month in past year-attack interf w/ form/maint relations",
+    "V01353": "Worst month in past year-attack interfere with social life",
+    "V07748": "DSM-IV Social Phobia (12 month)",
+    "V01576": "Worst mth in yr-extent to which fear interf with home mgmt",
+    "V01578": "Worst mth in yr-extent to which fear interf with relations",
+    "V01579": "Worst mth in yr-extent to which fear interf with social life",
+    "V07513": "DSM-IV Agoraphobia without Panic Disorder (12Mo)",
+    "V01689": "Severe mth-extent to which fear interfere home mgmt",
+    "V01691": "Severe month-extent to which fear interf form/maintain rel",
+    "V01692": "Severe month-exent to which fear interfere with social life",
+    "V07725": "DSM-IV Posttraumatic Stress Disorder (12Mo)",
+    "V04034": "Worst month past year-PTSD interfered with home mgmt",
+    "V04036": "Worst month past year-PTSD interf w/ form/maint relations",
+    "V04037": "Worst month past year-PTSD interfered with social life"
+  }
+}

@@ -1,0 +1,34 @@
+Independent raw-data audit
+
+1048 comparisons; 0 mismatches.
+
+Checked against the local CPES Stata file and NSDUH 2024 tab-delimited source, without importing the preparation script or its estimator.
+CPES variable labels confirm the diagnosis and all 18 interference-score mappings. The analysis pool is NCS-R Part 2 + NLAAS with positive NCNLWTLG weights.
+NSDUH care/insurance/impairment calculations use the real source records and ANALWT2_C weights. Unknown care answers are excluded.
+
+Social-life averages (0–10; survey weighted, three-domain complete cases):
+Agoraphobia: 5.9409 (n=171)
+Depression: 5.7340 (n=864)
+Generalized anxiety: 5.5482 (n=434)
+PTSD: 5.2341 (n=250)
+Social phobia: 5.0910 (n=662)
+Panic disorder: 4.3985 (n=330)
+
+Social phobia across its own domains (the same 662 respondents):
+Home management: 2.4516
+Close relationships: 4.3597
+Social life: 5.0910
+
+Interpretation: Social life has the highest average within the social-phobia group. This is different from saying social phobia has the highest social-life average across disorder groups. The group memberships overlap, and these are descriptive estimates, not causal effects or significance tests.
+
+Missing-score sensitivity: Using valid social-life answers only gives social phobia 5.0907 (n=663), compared with 5.0910 (n=662) when requiring all three scores. The sample rule does not produce the ranking difference.
+
+Coverage: every published domain mean and distribution bin; overlap proportion; retained care proportion and denominator; insurance population/care proportion; all eight flow path shares and counts; and the corresponding confidence-interval bounds. The JSON includes retained series from earlier revisions as well as all series used by the current charts.
+
+Confidence intervals were independently recomputed using cluster totals within each stratum, full-sample domain linearization, survey-design degrees of freedom, and the t critical value. This verifies consistency with the documented estimator; it is not a new external certification of the survey methodology.
+
+Reproduce with scripts/verify_data.py --cpes /path/to/source.dta --nsduh /path/to/nsduh2024.zip --report /path/to/report.json
+
+No respondent-level data are included in the report.
+
+The detailed care audit adds 48 checks over sixteen category paths: category respondent counts, eligible parent counts, and weighted shares. All passed. The four categories match the original insurance care proportions.
