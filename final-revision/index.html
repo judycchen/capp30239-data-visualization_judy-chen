@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beyond a diagnosis · Judy Chen</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="js/d3.v7.js"></script>
+<script defer src="js/quiz.js"></script>
+<script defer src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#overlap">Skip to charts</a>
+<header>
+<h1>Beyond a diagnosis</h1>
+<p class="byline">Judy Chen · Revised version</p>
+<p class="introduction">A diagnosis is one part of the story. Explore how disorders overlap, affect daily life, and connect with reported care.</p>
+<nav aria-label="Sections"><a href="#learn">Quiz</a><a href="#overlap">01 · Overlap</a><a href="#daily">02 · Daily life</a><a href="#care">03 · Care</a></nav>
+</header>
+<main>
+<section id="learn" aria-labelledby="learn-heading">
+<h2 id="learn-heading">What might be going on?</h2>
+<p class="quiz-intro">Meet six fictional people. Read each situation and choose the disorder it most closely describes. You’ll see the answer after each question and your score at the end.</p>
+<p class="note">These simplified examples introduce the terms; they are not a diagnostic test.</p>
+<div class="quiz-card">
+<p id="quiz-progress" class="quiz-progress"></p>
+<p id="quiz-description" class="quiz-description">Loading…</p>
+<div id="quiz-choices" role="group" aria-label="Answer choices"></div>
+<p id="quiz-feedback" role="status"></p>
+<div class="quiz-actions"><button id="quiz-next" type="button" disabled>Next →</button><button id="quiz-restart" type="button" style="display:none">Play again</button><a href="#overlap">Explore the data →</a></div>
+</div>
+</section>
+<div id="status" role="status"></div>
+<section id="overlap">
+<h2>Which disorders occur together?</h2>
+<p class="takeaway">The same pair can look different when you change the starting group. Compare the two directions on the right.</p>
+<div class="controls"><label>Among adults with<select id="base" disabled></select></label></div>
+<p class="mobile-hint">Swipe across the chart to see the comparison →</p>
+<div id="overlap-chart" class="chart" tabindex="0" role="region" aria-label="Disorder overlap chart; scroll horizontally on a small screen"></div>
+<p class="note">CPES 2001–2003 · Past-year disorders · Groups overlap and do not add to 100%.</p>
+</section>
+<section id="daily">
+<h2>Where is daily life most affected?</h2>
+<p class="takeaway">For social phobia, social life is the most affected of these three domains. Switch domains to compare its position with other disorders.</p>
+<div id="domain-buttons" class="domain-buttons" role="group" aria-label="Life domain"></div>
+<p class="mobile-hint">Tap a disorder, then swipe across to see its distribution →</p>
+<div id="rank-chart" class="chart" tabindex="0" role="region" aria-label="Daily-life ranking and score distribution; scroll horizontally on a small screen"></div>
+<p class="note">CPES 2001–2003 · Adults with each past-year disorder and valid scores in all three domains. People can appear in more than one disorder group.</p>
+</section>
+<section id="care">
+<h2>Follow a group into care</h2>
+<p class="takeaway">Among adults with a past-year major depressive episode, how does reported care differ by impairment and insurance?</p>
+<div class="care-intro"><p>Start with impairment. Hover to peek at the next step; click to keep a group.</p><button id="reset-care" type="button">Start over</button></div>
+<p class="mobile-hint">Tap a group, then swipe right to follow it →</p>
+<div id="care-chart" class="chart" tabindex="0" role="region" aria-label="Impairment, insurance and reported care; scroll horizontally on a small screen"></div>
+<p class="note">NSDUH 2024 · Card percentages are within the preceding group. Line width shows a group’s share of all eligible adults in this chart.</p>
+</section>
+<details class="methods"><summary>About the data</summary><p>Estimates are survey weighted; n is the unweighted number of respondents. Thin black marks show 95% confidence intervals. Groups with fewer than 30 eligible respondents are suppressed.</p><p>CPES and NSDUH describe different populations and years, not a time trend. Care includes reported professional contact and/or prescription medication for depression; unknown care answers are excluded. These comparisons describe associations, not causes.</p><p>Use Tab to reach controls and chart choices, and Enter or Space to select. The expandable Data tables provide the chart values.</p></details>
+<footer><h2>Sources</h2><a href="https://doi.org/10.3886/ICPSR20240.v9">CPES 2001–2003</a><a href="https://www.samhsa.gov/data/data-we-collect/nsduh-national-survey-drug-use-and-health/datafiles/2024">NSDUH 2024</a><a href="https://www.nimh.nih.gov/health/topics">NIMH</a><a href="https://www.nhs.uk/mental-health/conditions/agoraphobia/">NHS</a></footer>
+</main>
+</body>
+</html>

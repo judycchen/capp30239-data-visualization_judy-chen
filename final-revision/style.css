@@ -1,0 +1,63 @@
+:root { --ink: #1f1f1f; --muted: #5f6368; --rule: #e3e3e3; --box: #f6f6f4; --blue: #536D9A; }
+* { box-sizing: border-box; }
+body { margin: 0; background: white; color: var(--ink); font: 17px/1.6 Georgia, "Times New Roman", serif; }
+header, main { max-width: 1040px; margin: auto; padding: 32px 24px; }
+header { padding-top: 48px; padding-bottom: 0; }
+h1,h2,h3,button,label,select,nav,summary,table,footer { font-family: "Helvetica Neue", Arial, sans-serif; }
+h1 { font-size: 40px; line-height: 1.2; margin: 0 0 12px; }
+h2 { font-size: 26px; line-height: 1.2; margin: 0 0 22px; }
+a { color: #36558a; text-underline-offset: 4px; }
+nav { display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px; padding-bottom: 20px; border-bottom: 1px solid var(--rule); }
+section { margin: 0 0 48px; padding-top: 20px; scroll-margin-top: 20px; }
+section + section { border-top: 1px solid var(--rule); padding-top: 30px; }
+.controls { display: flex; gap: 22px; flex-wrap: wrap; margin-bottom: 14px; }
+label { display: grid; gap: 4px; color: var(--muted); font-size: 13px; }
+select,button { font-size: 15px; color: var(--ink); border: 1px solid #d0d0d0; border-radius: 4px; padding: 9px 13px; background: white; }
+button { cursor: pointer; }
+button:hover:enabled { background: var(--box); border-color: var(--blue); }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.domain-buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.domain-buttons button[aria-pressed="true"] { background: var(--blue); color: white; border-color: var(--blue); }
+.chart { overflow-x: auto; }
+.chart svg { width: 100%; min-width: 900px; height: auto; display: block; }
+svg text { font: 13px Arial,sans-serif; fill: var(--ink); }
+svg .axis text { font-size: 11px; fill: var(--muted); }
+svg .axis path,svg .axis line { stroke: var(--rule); }
+svg .plot-title { font-weight: bold; font-size: 14px; }
+svg .hint { font-size: 11px; fill: var(--muted); }
+svg .interactive { cursor: pointer; }
+summary { font-size: 12px; color: var(--muted); cursor: pointer; margin-top: 8px; }
+table { font-size: 12px; border-collapse: collapse; width: 100%; }
+th,td { padding: 6px; text-align: left; border-bottom: 1px solid var(--rule); }
+caption { text-align: left; padding-top: 8px; }
+.quiz-card { max-width: 760px; background: var(--box); border-left: 4px solid var(--blue); padding: 24px 28px; }
+.quiz-progress { font: 13px Arial,sans-serif; color: var(--muted); margin: 0 0 16px; }
+.quiz-description { font-size: 22px; line-height: 1.55; margin: 0 0 24px; }
+#quiz-choices { display: flex; flex-wrap: wrap; gap: 10px; }
+.quiz-choice { flex: 1 1 180px; text-align: left; }
+.quiz-choice.correct-answer { background: #e4eee0; border: 2px solid #59A14F; color: #274d21; }
+.quiz-choice.wrong-answer { background: #fae8e7; border: 2px solid #E15759; color: #813331; }
+#quiz-feedback { font: 14px Arial,sans-serif; min-height: 20px; margin: 16px 0; }
+.quiz-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; font: 14px Arial,sans-serif; }
+.quiz-actions button { background: var(--blue); color: white; border-color: var(--blue); }
+.quiz-actions button:disabled { opacity: .35; }
+footer { border-top: 1px solid var(--rule); padding-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; font-size: 12px; }
+footer h2 { font-size: 13px; margin: 0; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 10px; top: 10px; background: white; padding: 8px; }
+@media (max-width:640px) { header, main { padding: 24px 16px; } header { padding-bottom: 0; } h1 { font-size: 30px; } h2 { font-size: 22px; } .quiz-card { padding: 20px; } .quiz-description { font-size: 19px; } }
+
+.quiz-intro { max-width: 760px; margin: -4px 0 22px; }
+
+.care-intro { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
+.care-intro p { margin: 0; font-size: 16px; }
+.step-card { cursor: pointer; }
+.step-card:focus-visible { outline: 3px solid #536D9A; outline-offset: 4px; }
+.byline, .note, .mobile-hint { font: 13px/1.6 "Helvetica Neue", Arial, sans-serif; color: var(--muted); }
+.introduction { max-width: 760px; }
+.takeaway { max-width: 800px; margin: -8px 0 20px; }
+.mobile-hint { display: none; }
+.methods { margin-bottom: 28px; }
+.methods p { max-width: 800px; font-size: 15px; }
+@media (max-width:940px) { .mobile-hint { display: block; } .care-intro { align-items: flex-start; flex-wrap: wrap; } }
