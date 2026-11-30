@@ -13,4 +13,4 @@ No duplicate download is needed when those files are already present. Raw respon
 
 ## Prepared website data
 
-`../site/data/aggregates.json` contains only weighted summary statistics, intervals, and unweighted denominators generated from the real source files. Run `python scripts/prepare_data.py` from the project root to regenerate it. `--cpes` and `--nsduh` accept alternate local paths. Preparation never substitutes illustrative data. The site itself needs only the aggregate JSON; keep respondent-level source files outside the hosted `site/` directory.
+`aggregates.json` contains only weighted summary statistics, intervals, and unweighted denominators generated from the real source files. Run `python prepare_data.py` from the project root to regenerate it. `--cpes` and `--nsduh` accept alternate local paths. Preparation never substitutes illustrative data. The site itself needs only the aggregate JSON; keep respondent-level source files outside this website directory.

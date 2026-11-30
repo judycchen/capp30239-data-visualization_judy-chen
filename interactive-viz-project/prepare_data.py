@@ -1,7 +1,7 @@
-"""Build aggregate website data; never copy respondent-level records to site/.
+"""Build aggregate website data; publish only aggregates.
 
 Uses the static project's documented variable mappings and design estimator.
-Run from any directory; source files remain outside the published site.
+Run from any directory; raw source files remain in their original local location.
 """
 import argparse
 import json
@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import t
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent
 LABELS = ['Depression', 'Generalized anxiety', 'Panic disorder', 'Social phobia', 'Agoraphobia', 'PTSD']
 DOMAINS = ['Home management', 'Close relationships', 'Social life']
 MIN_N = 30  # Display safeguard, not a claim of statistical reliability.
@@ -244,7 +244,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cpes', type=Path, default=ROOT.parent / 'static-viz-project/data/20240-0001-Data.dta')
     parser.add_argument('--nsduh', type=Path, default=ROOT.parent / 'static-viz-project/data/nsduh2024.zip')
-    parser.add_argument('--output', type=Path, default=ROOT / 'site/data/aggregates.json')
+    parser.add_argument('--output', type=Path, default=ROOT / 'data/aggregates.json')
     args = parser.parse_args()
     for path in [args.cpes, args.nsduh]:
         if not path.is_file():
