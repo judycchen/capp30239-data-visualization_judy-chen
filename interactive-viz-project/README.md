@@ -7,7 +7,7 @@ Judy Chen
 
 **[Open the revised website](https://judycchen.github.io/capp30239-data-visualization_judy-chen/final-revision/)**
 
-[Peer-review website](https://judycchen.github.io/capp30239-data-visualization_judy-chen/peer-draft/) · [Preserved draft source](https://github.com/judycchen/capp30239-data-visualization_judy-chen/tree/interactive-peer-draft/interactive-viz-project)
+[Peer-review website](https://judycchen.github.io/capp30239-data-visualization_judy-chen/peer-draft/) · [Peer-review source](https://github.com/judycchen/capp30239-data-visualization_judy-chen/tree/main/interactive-viz-project)
 
 The revision adds brief narrative guidance, denominator and uncertainty notes, legible horizontal scrolling on small screens, and quiz keyboard focus. The draft's design and chart interactions are preserved. Actual peer feedback still needs to be incorporated before final submission. The currently posted final rubric is marked provisional; this version has been checked against those published requirements, not an assumed finalized rubric.
 

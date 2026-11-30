@@ -10,7 +10,7 @@ Course labs and visualization projects.
 - [Revised website](https://judycchen.github.io/capp30239-data-visualization_judy-chen/final-revision/)
 - [Project files and instructions](interactive-viz-project/README.md)
 
-The peer draft is preserved under tag `interactive-peer-draft`. This branch, `interactive-final`, contains the separate revision; peer feedback remains pending.
+The peer-review source is on `main`. This branch, `interactive-final`, contains the separate revision; peer feedback remains pending.
 
 ## D3 Lab
 
