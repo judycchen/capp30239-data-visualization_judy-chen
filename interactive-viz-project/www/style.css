@@ -52,6 +52,7 @@ footer h2 { font-size: 13px; margin: 0; }
 
 .care-intro { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
 .care-intro p { margin: 0; font-size: 16px; }
+.care-intro button { flex-shrink: 0; white-space: nowrap; }
 .step-card { cursor: pointer; }
 .step-card:focus-visible { outline: 3px solid #536D9A; outline-offset: 4px; }
 .byline, .note, .mobile-hint { font: 13px/1.6 "Helvetica Neue", Arial, sans-serif; color: var(--muted); }
