@@ -8,9 +8,13 @@ Judy Chen
 
 Use a short quiz and three visually led interactive figures to explore disorder overlap, daily-life interference, and care.
 
+The topic and audience remain the same as in the proposal. The draft now uses a multiple-choice quiz and D3 charts, with ranked bars replacing the co-occurrence matrix and categorical impairment choices replacing the care-score slider.
+
 ## Data Challenges
 
 The draft uses real aggregate data, not mock data. CPES and NSDUH remain separate populations. Survey weights and known-answer denominators are retained. In the care explorer, percentages are within the preceding group; line widths refer to the full eligible population. Unknown answers are excluded rather than treated as no care.
+
+NSDUH’s impairment indicator is binary, so the care figure uses severe/no severe categories rather than a 0–10 filter.
 
 ## Walk Through
 

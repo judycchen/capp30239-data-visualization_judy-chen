@@ -12,7 +12,7 @@ The website includes the quiz and all three interactive figures. No installation
 
 An Option B interactive draft exploring which mental disorders occur together, how people report interference in daily life, and how reported depression care differs across groups. Readers can reverse overlap comparisons, switch life domains and inspect score distributions, and follow impairment and insurance groups into detailed care outcomes.
 
-![Project screenshot](milestones/screenshots/final.png)
+![Project screenshot](milestones/screenshots/final.jpg)
 
 ## Files
 
