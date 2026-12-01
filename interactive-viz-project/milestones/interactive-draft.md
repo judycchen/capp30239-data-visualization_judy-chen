@@ -2,7 +2,7 @@
 
 Judy Chen
 
-**[Open the peer-review website](https://judycchen.github.io/capp30239-data-visualization_judy-chen/peer-draft/)** · [Revised version](https://judycchen.github.io/capp30239-data-visualization_judy-chen/final-revision/)
+**[Open the interactive project](https://judycchen.github.io/capp30239-data-visualization_judy-chen/)**
 
 ## Goal
 
@@ -17,7 +17,11 @@ The draft uses real aggregate data, not mock data. CPES and NSDUH remain separat
 1. Read the quiz instructions and choose answers for six fictional people's stories.
 2. Hover or click a disorder bar to compare its relationship to the starting disorder in both directions. Reverse the starting group to follow the change in denominator and ranking.
 3. Switch life domains; hover a ranked bar to preview its distribution and click to keep it selected.
-4. In the care explorer, choose impairment, then insurance. The next split appears progressively. Choose a care outcome to isolate that path; Start over resets the view.
+4. In the care explorer, choose impairment, then insurance. Click a care outcome to focus that path and reveal bars comparing insured and uninsured adults within the same impairment group. “All care outcomes” returns to the four choices; “Start over” resets the figure.
+
+## Peer feedback and revision
+
+Peers found the quiz hook, changing rank animation, and progressive care view clear and engaging. They noted that clicking the last care column did not produce an obvious result. A care-outcome click now opens an insured/uninsured bar comparison inside the figure, with the impairment group held constant. The existing hook, palette, rank transitions, and following motion are retained.
 
 ### Figure 1 · Disorder overlap
 
@@ -29,4 +33,4 @@ The draft uses real aggregate data, not mock data. CPES and NSDUH remain separat
 
 ### Figure 3 · Reported care
 
-![Figure 3: Guided care explorer](screenshots/care.jpg)
+![Figure 3: Care outcome compared across insurance groups](screenshots/care.jpg)

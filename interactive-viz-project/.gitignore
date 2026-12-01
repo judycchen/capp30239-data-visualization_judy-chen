@@ -1,6 +1,6 @@
 # Restricted/large respondent-level sources stay local.
-data/*
-!data/README.md
+www/data/*
+!www/data/README.md
 *.dta
 *.pkl
 .env
@@ -12,5 +12,5 @@ __pycache__/
 *.egg-info/
 
 # Prepared public website data
-!data/aggregates.json
-!data/disorders.json
+!www/data/aggregates.json
+!www/data/disorders.json

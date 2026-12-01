@@ -6,10 +6,9 @@ Course labs and visualization projects.
 
 ## Interactive visualization project
 
-- [Open the peer-review website](https://judycchen.github.io/capp30239-data-visualization_judy-chen/peer-draft/)
-- [Open the revised website](https://judycchen.github.io/capp30239-data-visualization_judy-chen/final-revision/)
-- [Project overview](interactive-viz-project/README.md)
-- [Peer-evaluation form (Milestone 3)](https://tally.so/r/0V8b5B)
+- [Open the interactive website](https://judycchen.github.io/capp30239-data-visualization_judy-chen/)
+- [Project files and instructions](interactive-viz-project/README.md)
+- [Draft walkthrough and peer-feedback response](interactive-viz-project/milestones/interactive-draft.md)
 
 ## D3 Lab
 
@@ -54,20 +53,26 @@ Main files for the course work listed above. This section stays in the README an
 │   └── imgs/
 └── interactive-viz-project/
     ├── README.md
-    ├── index.html
-    ├── style.css
-    ├── prepare_data.py
     ├── pyproject.toml
-    ├── js/
-    ├── data/
-    │   ├── README.md
-    │   ├── aggregates.json
-    │   └── disorders.json
+    ├── cleaning/
+    │   └── prepare_data.py
+    ├── www/
+    │   ├── index.html
+    │   ├── style.css
+    │   ├── js/
+    │   │   ├── app.js
+    │   │   ├── quiz.js
+    │   │   ├── d3.v7.js
+    │   │   └── D3-LICENSE.txt
+    │   └── data/
+    │       ├── README.md
+    │       ├── aggregates.json
+    │       └── disorders.json
     └── milestones/
         ├── interactive-proposal.md
         ├── interactive-draft.md
-        ├── screenshots/
         ├── mockup-01-disorder-overlap.png
         ├── mockup-02-life-domains.png
-        └── mockup-03-care-gap.png
+        ├── mockup-03-care-gap.png
+        └── screenshots/
 ```

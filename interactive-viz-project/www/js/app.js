@@ -65,7 +65,7 @@ function updatePair() {
   overlapSvg.selectAll('.pair-share').data(pairs).join('rect')
     .attr('class', 'pair-share').attr('x', 610).attr('y', (d, i) => 94 + i * 100)
     .attr('height', 24).attr('fill', d => colorForDisorder(d.other))
-    .transition().duration(300).attr('width', d => d.result.estimate === null ? 0 : 310 * d.result.estimate);
+    .transition().duration(duration() / 2).attr('width', d => d.result.estimate === null ? 0 : 310 * d.result.estimate);
   overlapSvg.selectAll('.pair-result').data(pairs).join('text')
     .attr('class', 'pair-result').attr('x', 610).attr('y', (d, i) => 140 + i * 100)
     .text(d => percent(d.result.estimate) + ' also had ' + d.other);
@@ -223,6 +223,53 @@ function keyFlow(event, node) {
   if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); selectFlow(event, node); }
 }
 function resetFlow() { flowSelection = [null, null, null]; flowHover = null; updateFlow(); }
+function showAllCare() {
+  flowSelection[2] = null;
+  flowHover = null;
+  updateFlow();
+  careSvg.select('.step-card[aria-label^="Choose care:"]').node().focus();
+}
+function careComparison(impairment, care) {
+  const rows = [];
+  for (const insurance of [1, 2]) {
+    const parent = flowTotals([impairment, insurance, null]);
+    const outcome = flowTotals([impairment, insurance, care]);
+    rows.push({insurance: insurance, label: insurance === 1 ? 'Insured' : 'Uninsured',
+      n: outcome.n, baseN: parent.n, share: outcome.share,
+      proportion: parent.n >= surveyData.minimumN && parent.share > 0 ? outcome.share / parent.share : null});
+  }
+  return rows;
+}
+function updateCareComparison(rows, label, impairment, color) {
+  const panel = careSvg.selectAll('.care-comparison').data(rows.length ? [rows] : []).join('g')
+    .attr('class', 'care-comparison').attr('transform', 'translate(700,168)')
+    .attr('role', 'group').attr('aria-label', label + ': insured and uninsured comparison within ' + impairment);
+  panel.selectAll('.comparison-title').data([0]).join('text').attr('class', 'comparison-title plot-title')
+    .attr('x', 16).attr('y', 16).style('font-size', '13px').text('Same care, by insurance');
+  panel.selectAll('.comparison-context').data([0]).join('text').attr('class', 'comparison-context hint')
+    .attr('x', 16).attr('y', 34).text('Within ' + impairment.toLowerCase());
+  const groups = panel.selectAll('.comparison-row').data(rows, d => d.insurance).join('g')
+    .attr('class', 'comparison-row').attr('transform', (d, i) => 'translate(0,' + (58 + i * 62) + ')');
+  groups.selectAll('.comparison-label').data(d => [d]).join('text').attr('class', 'comparison-label')
+    .attr('x', 16).attr('y', 0).style('font-weight', d => d.insurance === flowSelection[1] ? 'bold' : 'normal').text(d => d.label);
+  groups.selectAll('.comparison-value').data(d => [d]).join('text').attr('class', 'comparison-value')
+    .attr('x', 214).attr('y', 0).attr('text-anchor', 'end').text(d => percent(d.proportion));
+  groups.selectAll('.comparison-track').data(d => [d]).join('rect').attr('class', 'comparison-track')
+    .attr('x', 16).attr('y', 9).attr('width', 198).attr('height', 12).attr('fill', '#eee');
+  groups.selectAll('.comparison-bar').data(d => [d]).join('rect').attr('class', 'comparison-bar')
+    .attr('x', 16).attr('y', 9).attr('width', d => d.proportion === null ? 0 : 198 * d.proportion)
+    .attr('height', 12).attr('fill', color);
+  groups.selectAll('.comparison-n').data(d => [d]).join('text').attr('class', 'comparison-n hint')
+    .attr('x', 16).attr('y', 37).text(d => 'Base n = ' + d.baseN);
+  panel.selectAll('.comparison-scale').data([0]).join('text').attr('class', 'comparison-scale hint')
+    .attr('x', 16).attr('y', 180).text('Bars: 0–100% within each group');
+  panel.selectAll('.care-back').data([0]).join('text').attr('class', 'care-back interactive')
+    .attr('x', 16).attr('y', 210).attr('role', 'button').attr('tabindex', 0)
+    .style('fill', '#36558a').text('← All care outcomes')
+    .on('click', showAllCare).on('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); showAllCare(); }
+    });
+}
 function updateFlow() {
   const active = flowSelection.slice();
   if (flowHover) {
@@ -232,6 +279,7 @@ function updateFlow() {
   const values = [[1, 0], [1, 2], [0, 1, 2, 3]];
   const labels = [['Severe impairment', 'No severe impairment'], ['Insured', 'Uninsured'], ['Contact + medication', 'Professional contact only', 'Medication only', 'Neither reported']];
   const xs = [10, 355, 700];
+  const compareCare = flowSelection[2] !== null && active[0] === flowSelection[0] && active[1] === flowSelection[1];
   const cards = [];
   const empty = [];
   for (let stage = 0; stage < 3; stage++) {
@@ -243,13 +291,14 @@ function updateFlow() {
     for (let k = stage; k < 3; k++) parent[k] = null;
     const total = flowTotals(parent);
     for (let j = 0; j < values[stage].length; j++) {
+      if (stage === 2 && compareCare && values[stage][j] !== flowSelection[2]) continue;
       const group = parent.slice();
       group[stage] = values[stage][j];
       const result = flowTotals(group);
       cards.push({stage: stage, value: values[stage][j], label: labels[stage][j],
-        share: result.share, n: result.n,
+        share: result.share, n: result.n, baseN: total.n,
         proportion: total.n >= surveyData.minimumN && total.share > 0 ? result.share / total.share : null,
-        x: xs[stage], y: 74 + j * (stage === 2 ? 80 : 145), height: stage === 2 ? 70 : 105,
+        x: xs[stage], y: stage === 2 && compareCare ? 74 : 74 + j * (stage === 2 ? 80 : 145), height: stage === 2 ? 70 : 105,
         color: stage === 0 ? '#7E9B89' : stage === 1 ? '#C4A676' : ['#59A14F', '#4E79A7', '#E15759', '#8C8C8C'][j]});
     }
   }
@@ -304,11 +353,19 @@ function updateFlow() {
   ];
   careSvg.selectAll('.step-context').data(context).join('text').attr('class', 'step-context hint')
     .attr('x', (d, i) => xs[i]).attr('y', 47).text(d => d);
+  const comparison = compareCare ? careComparison(flowSelection[0], flowSelection[2]) : [];
+  const careLabel = compareCare ? labels[2][flowSelection[2]] : '';
+  const impairmentLabel = flowSelection[0] === 1 ? 'Severe impairment' : 'No severe impairment';
+  const careColor = compareCare ? ['#59A14F', '#4E79A7', '#E15759', '#8C8C8C'][flowSelection[2]] : '#8C8C8C';
+  updateCareComparison(comparison, careLabel, impairmentLabel, careColor);
+  careSvg.attr('aria-label', compareCare ? careLabel + ' among insured and uninsured adults with ' + impairmentLabel.toLowerCase() : 'Explore impairment, insurance, and care one step at a time');
   const rows = [];
   for (const node of cards) rows.push([['Impairment', 'Insurance', 'Care'][node.stage], node.label,
-    percent(node.proportion), node.n, percent(node.share)]);
-  showTable('#care-chart', ['Step', 'Group', 'Within previous group', 'n', 'Of all adults shown'], rows,
-    'NSDUH 2024 · Adults with past-year depression and known care answers. Card percentages are survey weighted within the preceding group; n is the unweighted respondent count. Small-group suppression uses the eligible parent denominator, not the care-category numerator. Ribbon widths use the full population.');
+    percent(node.proportion), node.n, percent(node.share), node.baseN]);
+  for (const row of comparison) rows.push(['Insurance comparison', row.label + ' · ' + careLabel,
+    percent(row.proportion), row.n, percent(row.share), row.baseN]);
+  showTable('#care-chart', ['Step', 'Group', 'Within base group', 'n', 'Of all adults shown', 'Base n'], rows,
+    'NSDUH 2024 · Adults with past-year depression and known care answers. Percentages are survey weighted within the preceding group, or within each insurance group in the comparison. n is the unweighted category count; Base n is its eligible denominator. Small-group suppression uses Base n. Ribbon widths use the full population.');
 }
 
 function startCharts(data) {
@@ -343,7 +400,7 @@ function startCharts(data) {
   rankSvg.append('text').attr('class', 'hint').attr('x', 768).attr('y', 365).attr('text-anchor', 'middle').text('Interference score');
   careSvg = d3.select('#care-chart').append('svg').attr('viewBox', '0 0 950 405').attr('role', 'group')
     .attr('aria-label', 'Explore impairment, insurance, and care one step at a time');
-  const titles = [{x: 10, name: '1 · Choose impairment'}, {x: 355, name: '2 · Choose insurance'}, {x: 700, name: '3 · See reported care'}];
+  const titles = [{x: 10, name: '1 · Choose impairment'}, {x: 355, name: '2 · Choose insurance'}, {x: 700, name: '3 · Choose care to compare'}];
   careSvg.selectAll('.stage-title').data(titles).join('text').attr('class', 'stage-title plot-title').attr('x', d => d.x).attr('y', 20).text(d => d.name);
   careSvg.append('g').attr('class', 'step-ribbons');
   careSvg.append('g').attr('class', 'step-empty');

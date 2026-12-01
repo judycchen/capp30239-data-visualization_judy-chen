@@ -19,6 +19,7 @@ function answerQuestion(event, item) {
     .classed('correct-answer', d => d.name === question.name)
     .classed('wrong-answer', d => d.name === chosenAnswer && d.name !== question.name);
   d3.select('#quiz-next').property('disabled', false);
+  d3.select('#quiz-next').node().focus();
 }
 
 function showQuestion() {
@@ -51,6 +52,7 @@ function nextQuestion() {
   questionIndex += 1;
   if (questionIndex < guide.length) {
     showQuestion();
+    d3.select('#quiz-choices button').node().focus();
   } else {
     d3.select('#quiz-progress').text('Quiz complete');
     d3.select('#quiz-description').text(correctAnswers + ' / ' + guide.length);
@@ -58,6 +60,7 @@ function nextQuestion() {
     d3.select('#quiz-feedback').text('');
     d3.select('#quiz-next').style('display', 'none');
     d3.select('#quiz-restart').style('display', null);
+    d3.select('#quiz-restart').node().focus();
   }
 }
 
@@ -70,7 +73,10 @@ function restartQuiz() {
 function startQuiz(items) {
   guide = items;
   d3.select('#quiz-next').on('click', nextQuestion);
-  d3.select('#quiz-restart').on('click', restartQuiz);
+  d3.select('#quiz-restart').on('click', function () {
+    restartQuiz();
+    d3.select('#quiz-choices button').node().focus();
+  });
   restartQuiz();
 }
 
