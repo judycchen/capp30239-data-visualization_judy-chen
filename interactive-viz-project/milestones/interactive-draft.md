@@ -27,6 +27,10 @@ NSDUH’s impairment indicator is binary, so the care figure uses severe/no seve
 
 Peers found the quiz hook, changing rank animation, and progressive care view clear and engaging. They noted that clicking the last care column did not produce an obvious result. A care-outcome click now opens an insured/uninsured bar comparison inside the figure, with the impairment group held constant. The existing hook, palette, rank transitions, and following motion are retained.
 
+## Instructor feedback and final polish
+
+The instructor praised the quiz, consistent colors, rank animation, narrative, progressive care explorer, expandable data tables, and hover-preview/click-confirm behavior. The remaining suggestion was that the last care column was not immediately recognizable as clickable. Its heading now explicitly says “Click a care outcome,” with “to compare insurance groups” directly underneath. The instruction stays visible above the choices and comparison.
+
 ### Figure 1 · Disorder overlap
 
 ![Figure 1: Two-direction comparison](screenshots/overlap.jpg)
