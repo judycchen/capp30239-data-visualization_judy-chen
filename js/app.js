@@ -352,7 +352,7 @@ function updateFlow() {
     active[1] === null ? 'Not selected yet' : active[1] === 1 ? 'Within the insured group' : 'Within the uninsured group'
   ];
   careSvg.selectAll('.step-context').data(context).join('text').attr('class', 'step-context hint')
-    .attr('x', (d, i) => xs[i]).attr('y', 47).text(d => d);
+    .attr('x', (d, i) => xs[i]).attr('y', (d, i) => i === 2 ? 58 : 47).text(d => d);
   const comparison = compareCare ? careComparison(flowSelection[0], flowSelection[2]) : [];
   const careLabel = compareCare ? labels[2][flowSelection[2]] : '';
   const impairmentLabel = flowSelection[0] === 1 ? 'Severe impairment' : 'No severe impairment';
@@ -400,8 +400,10 @@ function startCharts(data) {
   rankSvg.append('text').attr('class', 'hint').attr('x', 768).attr('y', 365).attr('text-anchor', 'middle').text('Interference score');
   careSvg = d3.select('#care-chart').append('svg').attr('viewBox', '0 0 950 405').attr('role', 'group')
     .attr('aria-label', 'Explore impairment, insurance, and care one step at a time');
-  const titles = [{x: 10, name: '1 · Choose impairment'}, {x: 355, name: '2 · Choose insurance'}, {x: 700, name: '3 · Choose care to compare'}];
+  const titles = [{x: 10, name: '1 · Choose impairment'}, {x: 355, name: '2 · Choose insurance'}, {x: 700, name: '3 · Click a care outcome'}];
   careSvg.selectAll('.stage-title').data(titles).join('text').attr('class', 'stage-title plot-title').attr('x', d => d.x).attr('y', 20).text(d => d.name);
+  careSvg.append('text').attr('class', 'hint').attr('x', 700).attr('y', 38)
+    .text('to compare insurance groups');
   careSvg.append('g').attr('class', 'step-ribbons');
   careSvg.append('g').attr('class', 'step-empty');
   careSvg.append('g').attr('class', 'step-cards');
