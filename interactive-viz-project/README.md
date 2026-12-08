@@ -21,6 +21,7 @@ An Option B interactive draft exploring which mental disorders occur together, h
 - `www/js/`: chart interactions, quiz, and D3 with its license.
 - `www/data/`: aggregate JSON and source-download instructions.
 - `cleaning/prepare_data.py`: prepares the aggregate data.
+- [AI.md](AI.md): AI assistance disclosure.
 - `milestones/`: proposal, draft walkthrough, and screenshots.
 
 ## Data Sources

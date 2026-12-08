@@ -1,0 +1,12 @@
+# AI assistance
+
+OpenAI Codex assisted with this project. The generated implementation should not be represented as wholly student-authored. This record documents that assistance; permission to submit it is governed by the [course AI policy](https://notes.jpt.sh/syllabus/course-policies.html).
+
+- `www/index.html` and `www/style.css`: page structure, copy, controls, and styling based on Judy Chen’s proposal and static project.
+- `www/js/app.js`: Codex wrote/revised `percent`, `colorForDisorder`, `duration`, `setOptions`, `showTable`, `previewOverlap`, `leaveOverlap`, `selectOverlap`, `keyOverlap`, `reversePair`, `updatePair`, `updateOverlap`, `changeDomain`, `previewBar`, `leaveBar`, `selectBar`, `keyBar`, `updateDaily`, `updateDistribution`, `flowTotals`, `hoverFlow`, `leaveFlow`, `selectFlow`, `keyFlow`, `resetFlow`, `showAllCare`, `careComparison`, `updateCareComparison`, `updateFlow`, `startCharts`, `showDataError`. These implement the overlap comparisons, linked interference distributions, and progressive care explorer, including the insured/uninsured comparison after selecting a care outcome. Later revisions included the clearer care-column instruction in `startCharts` and the corresponding label position in `updateFlow`.
+- `www/js/quiz.js`: Codex wrote `answerQuestion`, `showQuestion`, `nextQuestion`, `restartQuiz`, `startQuiz`, `showQuizError`.
+- `www/data/disorders.json`: Codex drafted fictional third-person vignettes using the cited NIMH/NHS terminology sources.
+- `cleaning/prepare_data.py`: Codex wrote/revised `definitions`, `summarize`, `build`, and `main`, carrying over the variable mappings and `survey_mean` estimator from the existing static-project analysis. `www/data/aggregates.json` was generated from real CPES and NSDUH source files.
+- `README.md`, `www/data/README.md`, and `milestones/interactive-draft.md`: Codex drafted or revised documentation. Later revisions included the narrative, unified typography, peer/instructor-feedback notes, and submission documentation. Screenshots were captured from the working browser view. Codex also assisted with website publishing, and local testing, including an independent comparison of the aggregate data against the raw source files.
+
+The existing proposal/mockups were retained; their earlier AI assistance was already acknowledged. The reused static-analysis code is not claimed as newly student-authored here. D3 7.9.0 is third-party library code copied from the repository’s lab and distributed with `www/js/D3-LICENSE.txt`.
